@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Anime Hub — PWA Store</title>
+
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="description" content="Anime Hub — عوالم الأنمي بتجربة Minimal واحترافية." />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <link rel="icon" href="./icons/icon-192.png" />
+
+  <script defer src="./app.js"></script>
+</head>
+
+<body>
+  <!-- Accessibility: Skip Link -->
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar__left">
+      <div class="brand" aria-label="Anime Hub">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Anime Hub</span>
+      </div>
+      <span class="topbar__hint" aria-hidden="true">Minimal • Worlds • 360</span>
+    </div>
+
+    <div class="topbar__center">
+      <label class="search" aria-label="بحث">
+        <span class="search__icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="ابحث عن منتج أو عالم..." autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="topbar__right">
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="السلة">
+        <span aria-hidden="true">🛒</span>
+        <span class="badge" id="cartCount" aria-label="عدد العناصر في السلة">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="app" role="main">
+    <div id="viewRoot"></div>
+  </main>
+
+  <!-- Bottom Nav (Phone-first) -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button class="bn-item" type="button" data-nav="hub" aria-label="الرئيسية">
+      <span class="bn-ic" aria-hidden="true"><svg class="bn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v10h-5v-6H11v6H6V11H3l9-8z"/></svg></span>
+      <span class="bn-tx">Home</span>
+    </button>
+    <button class="bn-item" type="button" data-nav="worlds" aria-label="العوالم">
+      <span class="bn-ic" aria-hidden="true"><svg class="bn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm7.7 9H16a16 16 0 00-1.2-6A8.03 8.03 0 0119.7 11zM12 4c.8 1.1 1.8 3.2 2.3 7H9.7C10.2 7.2 11.2 5.1 12 4zM4.3 13H8a16 16 0 001.2 6A8.03 8.03 0 014.3 13zM8 11H4.3A8.03 8.03 0 019.2 5c-.6 1.7-1 3.8-1.2 6zm4 9c-.8-1.1-1.8-3.2-2.3-7h4.6c-.5 3.8-1.5 5.9-2.3 7zm3.8-.9c.6-1.7 1-3.8 1.2-6h3.7a8.03 8.03 0 01-4.9 6z"/></svg></span>
+      <span class="bn-tx">Worlds</span>
+    </button>
+    <button class="bn-item" type="button" data-nav="spotlight" aria-label="مختارات 360">
+      <span class="bn-ic" aria-hidden="true"><svg class="bn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 17.9V18h-2v1.9A8 8 0 014.1 13H6v-2H4.1A8 8 0 0111 4.1V6h2V4.1A8 8 0 0119.9 11H18v2h1.9A8 8 0 0113 19.9z"/><path d="M12 7a1 1 0 00-1 1v4.6l3.2 1.9 1-1.6-2.2-1.3V8a1 1 0 00-1-1z"/></svg></span>
+      <span class="bn-tx">360</span>
+    </button>
+    <button class="bn-item" type="button" data-nav="cart" aria-label="السلة">
+      <span class="bn-ic" aria-hidden="true"><svg class="bn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 102 2 2 2 0 00-2-2zm10 0a2 2 0 102 2 2 2 0 00-2-2zM6.2 6l.4 2h12.5a1 1 0 01.96 1.27l-1.3 4.6A2 2 0 0116.84 16H9.1a2 2 0 01-1.96-1.6L5.2 4H3V2h3a1 1 0 01.98.8L7.2 4H21v2H6.2z"/></svg></span>
+      <span class="bn-tx">Cart</span>
+    </button>
+  </nav>
+
+  <!-- Bottom Sheet -->
+  <div class="sheet" id="worldSheet" aria-hidden="true">
+    <div class="sheet__backdrop" id="sheetBackdrop"></div>
+
+    <section class="sheet__panel" role="dialog" aria-modal="true" aria-label="معاينة العالم">
+      <div class="sheet__handle" aria-hidden="true"></div>
+
+      <header class="sheet__header">
+        <div class="sheet__title-wrap">
+          <div class="pill" id="sheetPill">WORLD</div>
+          <h2 class="sheet__title" id="sheetTitle">World</h2>
+          <p class="sheet__subtitle" id="sheetSubtitle">Preview</p>
+        </div>
+
+        <button class="icon-btn sheet__close" id="sheetCloseBtn" type="button" aria-label="إغلاق">
+          ✕
+        </button>
+      </header>
+
+      <div class="sheet__content">
+        <div class="mini-grid" id="sheetMiniGrid"></div>
+
+        <div class="sheet__cta">
+          <button class="btn btn--ghost" id="sheet360Btn" type="button">عرض مختارات 360</button>
+          <button class="btn btn--primary" id="sheetEnterBtn" type="button">دخول العالم</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <section class="modal__panel" role="dialog" aria-modal="true" aria-label="عرض المنتج">
+      <header class="modal__header">
+        <h3 class="modal__title" id="modalTitle">Product</h3>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="إغلاق">✕</button>
+      </header>
+      <div class="modal__content" id="modalContent"></div>
+    </section>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
